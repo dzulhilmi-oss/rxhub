@@ -375,6 +375,62 @@
         0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.45); }
         50% { box-shadow: 0 0 0 5px rgba(79, 70, 229, 0.15); }
       }
+      /* ========================================== */
+      /* PENGGUMPULAN MODUL & BAR TAB PENAPIS       */
+      /* ========================================== */
+      .dash-card { position: relative; }
+      .ext-arrow {
+        position: absolute; top: 12px; right: 14px;
+        font-size: 13px; font-weight: 800; color: #94a3b8;
+        transition: 0.2s;
+      }
+      .dash-card:hover .ext-arrow { color: var(--primary); transform: translate(2px, -2px); }
+
+      .modul-filter-bar {
+        display: flex; gap: 8px; flex-wrap: wrap;
+        margin: 14px 0 24px 0;
+      }
+      .filter-pill {
+        background: #ffffff; color: #475569; border: 1.5px solid #cbd5e1;
+        padding: 8px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+        cursor: pointer; transition: all 0.2s ease; font-family: inherit;
+        display: inline-flex; align-items: center; gap: 6px;
+      }
+      .filter-pill:hover { border-color: var(--primary); color: var(--primary); background: #f8fafc; }
+      .filter-pill.active {
+        background: var(--primary); color: #ffffff; border-color: var(--primary);
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+      }
+
+      .modul-group { margin-bottom: 32px; animation: fadeIn 0.25s ease; }
+      .modul-group-title {
+        display: flex; align-items: center; gap: 10px;
+        font-size: 15.5px; font-weight: 800; color: #1e293b;
+        margin: 0 0 14px 0; padding-bottom: 8px;
+        border-bottom: 1.5px dashed #cbd5e1;
+      }
+      .modul-count {
+        background: #eef2ff; color: var(--primary); font-size: 11px; font-weight: 800;
+        padding: 2px 9px; border-radius: 999px; border: 1px solid #c7d2fe;
+      }
+
+      .card-badge {
+        display: inline-block; margin-top: 8px; padding: 3px 10px;
+        border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.2px;
+      }
+      .badge-lan { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+      .badge-maint { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+
+      .dash-card.card-maintenance {
+        background: #f8fafc; border: 1.5px dashed #cbd5e1; opacity: 0.78;
+      }
+      .dash-card.card-maintenance:hover {
+        transform: translateY(-2px); border-color: #f59e0b;
+        box-shadow: 0 8px 18px rgba(245, 158, 11, 0.10);
+      }
+      .dash-card.card-maintenance:hover .dash-icon {
+        transform: none; background: #fef3c7; color: #b45309;
+      }
     </style>
   </head>
   <body>
@@ -486,89 +542,163 @@
           <div id="senarai-top5-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;"></div>
         </div>
 
-        <!-- 2. PILIHAN MODUL UTAMA -->
+        <!-- 2. PILIHAN MODUL UTAMA (BERKUMPULAN + TAB PENAPIS) -->
         <h3 style="margin-top: 40px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">🛠️ Modul Aplikasi</h3>
-        <div class="dashboard-grid">
-                <!-- Modul Dalaman Sistem -->
-                <div class="dash-card" onclick="tukarPaparan('view-insulin-puasa')">
-                    <div class="dash-icon" style="color: #0f766e; background: #ccfbf1;">🕌</div>
-                    <div class="dash-title">Kalkulator Insulin Puasa</div>
-                    <div class="dash-desc">Kira & cetak kad perubahan dos (Half A4 Portrait).</div>
-                </div>
-                <div class="dash-card" onclick="window.open('https://www.uptodate.com/contents/search', '_blank')">
-                    <div class="dash-icon" style="color: #f59e0b; background: #fef3c7;">📘</div>
-                    <div class="dash-title">UpToDate Clinical</div>
-                    <div class="dash-desc">Portal rujukan klinikal antarabangsa.</div>
-                </div>
-                <div class="dash-card" onclick="tukarPaparan('view-pdf')">
-                    <div class="dash-icon">📑</div>
-                    <div class="dash-title">PDF Directories</div>
-                    <div class="dash-desc">Akses senarai dokumen rujukan PDF.</div>
-                </div>
-                <div class="dash-card" onclick="tukarPaparan('view-database')">
-                    <div class="dash-icon">🗄️</div>
-                    <div class="dash-title">Database Farmasi</div>
-                    <div class="dash-desc">Semak senarai data dan jadual farmasi.</div>
-                </div>
-                <div class="dash-card" onclick="bukaModalStesen('ubat')">
-                    <div class="dash-icon">🏷️</div>
-                    <div class="dash-title">Cetak Label Ubat</div>
-                    <div class="dash-desc">Sistem cetakan preskripsi ubat pesakit.</div>
-                </div>
-                <div class="dash-card" onclick="bukaModalStesen('autochange')">
-                    <div class="dash-icon" style="color: #0284c7; background: #e0f2fe;">🔄</div>
-                    <div class="dash-title">Cetak AutoChange Ubat</div>
-                    <div class="dash-desc">Kekalkan senarai ubat, hanya tukar Nama & RN pesakit.</div>
-                </div>
-                <div class="dash-card" onclick="bukaModalStesen('extemp')">
-                    <div class="dash-icon" style="color: #8b5cf6; background: #ede9fe;">🧮</div>
-                    <div class="dash-title">Extemp Calculator</div>
-                    <div class="dash-desc">Kira & cetak label sediaan Extemporaneous.</div>
-                </div>
-                <div class="dash-card" onclick="bukaModalStesen('unitdose')">
-                    <div class="dash-icon" style="color: #ec4899; background: #fdf2f8;">💊</div>
-                    <div class="dash-title">Label Unit Dose</div>
-                    <div class="dash-desc">Cetak 3 label ubat kecil dalam 1 saiz standard.</div>
-                </div>
-                <div class="dash-card" onclick="bukaModalStesen('external')">
-                    <div class="dash-icon" style="color: #10b981; background: #d1fae5;">🧴</div>
-                    <div class="dash-title">Cetak Label External</div>
-                    <div class="dash-desc">Label Krim/Lotion (Saiz 3x3.3cm).</div>
-                </div>
-                <div class="dash-card" onclick="bukaModalStesen('tambahan')">
-                    <div class="dash-icon">🖨️</div>
-                    <div class="dash-title">Cetak Label Tambahan</div>
-                    <div class="dash-desc">Label khas (Sod Bicarbonate, Fentanyl dll).</div>
-                </div>
 
-                <!-- Pautan Luar -->
-                <div class="dash-card" onclick="window.open('https://tinyurl.com/InsulinPenHPUSM', '_blank')">
-                    <div class="dash-icon" style="color: #ec4899; background: #fdf2f8;">💉</div>
-                    <div class="dash-title">Rekod Insulin Pen HPUSM</div>
-                    <div class="dash-desc">Portal Pembekalan Insulin.</div>
-                </div>
-                <div class="dash-card" onclick="window.open('http://bit.ly/selfserviceCarumanKeraianBKS', '_blank')">
-                    <div class="dash-icon" style="color: #14b8a6; background: #ccfbf1;">💰</div>
-                    <div class="dash-title">Caruman BKS</div>
-                    <div class="dash-desc">Self-service Caruman Keraian BKS.</div>
-                </div>
-                <div class="dash-card" onclick="window.open('http://ds.kk.usm.my/sessions/new', '_blank')">
-                    <div class="dash-icon" style="color: #0ea5e9; background: #e0f2fe;">🌐</div>
-                    <div class="dash-title">Discharge Summary</div>
-                    <div class="dash-desc">USM LAN / WiFi Secure sahaja.</div>
-                </div>
-                <div class="dash-card" onclick="window.open('https://tinyurl.com/LP-powerApps', '_blank')">
-                    <div class="dash-icon" style="color: #d946ef; background: #fae8ff;">📱</div>
-                    <div class="dash-title">LP e-Vote System</div>
-                    <div class="dash-desc">Akses memerlukan Authentication ID.</div>
-                </div>
-                <div class="dash-card" onclick="window.open('https://spifu.kk.usm.my', '_blank')">
-                    <div class="dash-icon" style="color: #10b981; background: #d1fae5;">🏥</div>
-                    <div class="dash-title">SPIFU</div>
-                    <div class="dash-desc">USM LAN / WiFi Secure sahaja.</div>
-                </div>
+        <div class="modul-filter-bar" id="modul-filter-bar">
+          <button type="button" class="filter-pill active" onclick="tapisKumpulanModul('semua', this)">Semua (19)</button>
+          <button type="button" class="filter-pill" onclick="tapisKumpulanModul('label', this)">🖨️ Label (5)</button>
+          <button type="button" class="filter-pill" onclick="tapisKumpulanModul('klinikal', this)">📚 Klinikal (4)</button>
+          <button type="button" class="filter-pill" onclick="tapisKumpulanModul('inhouse', this)">🏥 In-House (6)</button>
+          <button type="button" class="filter-pill" onclick="tapisKumpulanModul('luaran', this)">🌐 Luaran (4)</button>
+        </div>
+
+        <!-- KUMPULAN 1: PENYEDIAAN LABEL -->
+        <div class="modul-group" data-group="label">
+          <div class="modul-group-title">
+            <span>🖨️ 1. Penyediaan Label</span>
+            <span class="modul-count">5 modul</span>
+          </div>
+          <div class="dashboard-grid">
+            <div class="dash-card" onclick="bukaModalStesen('ubat')">
+              <div class="dash-icon">🏷️</div>
+              <div class="dash-title">Cetak Label Ubat</div>
+              <div class="dash-desc">Sistem cetakan preskripsi ubat pesakit.</div>
             </div>
+            <div class="dash-card" onclick="bukaModalStesen('autochange')">
+              <div class="dash-icon" style="color: #0284c7; background: #e0f2fe;">🔄</div>
+              <div class="dash-title">Cetak AutoChange Ubat</div>
+              <div class="dash-desc">Kekalkan senarai ubat, hanya tukar Nama & RN pesakit.</div>
+            </div>
+            <div class="dash-card" onclick="bukaModalStesen('unitdose')">
+              <div class="dash-icon" style="color: #ec4899; background: #fdf2f8;">💊</div>
+              <div class="dash-title">Cetak Label Unit Dose</div>
+              <div class="dash-desc">Cetak label ubat kecil (kertas 11x2cm / 100x50mm).</div>
+            </div>
+            <div class="dash-card" onclick="bukaModalStesen('external')">
+              <div class="dash-icon" style="color: #10b981; background: #d1fae5;">🧴</div>
+              <div class="dash-title">Cetak Label Sediaan External</div>
+              <div class="dash-desc">Label Krim/Lotion (kertas Pink / Putih).</div>
+            </div>
+            <div class="dash-card" onclick="bukaModalStesen('tambahan')">
+              <div class="dash-icon">🖨️</div>
+              <div class="dash-title">Cetak Label Tambahan Ubat</div>
+              <div class="dash-desc">Label khas (Sod Bicarbonate, Fentanyl, Semaglutide dll).</div>
+            </div>
+          </div>
+        </div>
 
+        <!-- KUMPULAN 2: RUJUKAN KLINIKAL & KALKULATOR -->
+        <div class="modul-group" data-group="klinikal">
+          <div class="modul-group-title">
+            <span>📚 2. Rujukan Klinikal &amp; Kalkulator</span>
+            <span class="modul-count">4 modul</span>
+          </div>
+          <div class="dashboard-grid">
+            <div class="dash-card" onclick="tukarPaparan('view-database')">
+              <div class="dash-icon">🗄️</div>
+              <div class="dash-title">RxRegistry (Database Farmasi)</div>
+              <div class="dash-desc">Semak senarai data, kriteria dan jadual farmasi.</div>
+            </div>
+            <div class="dash-card" onclick="tukarPaparan('view-pdf')">
+              <div class="dash-icon">📑</div>
+              <div class="dash-title">Rujukan Klinikal (PDF)</div>
+              <div class="dash-desc">Akses senarai dokumen dan garis panduan rujukan PDF.</div>
+            </div>
+            <div class="dash-card" onclick="bukaModalStesen('extemp')">
+              <div class="dash-icon" style="color: #8b5cf6; background: #ede9fe;">🧮</div>
+              <div class="dash-title">Kalkulator Extemp</div>
+              <div class="dash-desc">Kira &amp; cetak label sediaan Extemporaneous.</div>
+            </div>
+            <div class="dash-card" onclick="tukarPaparan('view-insulin-puasa')">
+              <div class="dash-icon" style="color: #0f766e; background: #ccfbf1;">🕌</div>
+              <div class="dash-title">Kalkulator Insulin Ramadhan</div>
+              <div class="dash-desc">Kira &amp; cetak kad perubahan dos (A5 Melintang).</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KUMPULAN 3: SISTEM DALAMAN FARMASI (IN-HOUSE) -->
+        <div class="modul-group" data-group="inhouse">
+          <div class="modul-group-title">
+            <span>🏥 3. Sistem Dalaman Farmasi (In-House)</span>
+            <span class="modul-count">6 modul</span>
+          </div>
+          <div class="dashboard-grid">
+            <div class="dash-card" onclick="window.open('http://bit.ly/selfserviceCarumanKeraianBKS', '_blank')">
+              <span class="ext-arrow">↗</span>
+              <div class="dash-icon" style="color: #14b8a6; background: #ccfbf1;">💰</div>
+              <div class="dash-title">Sistem Caruman Elaun Keraian BKS</div>
+              <div class="dash-desc">Self-service Caruman Keraian BKS.</div>
+            </div>
+            <div class="dash-card" onclick="window.open('https://tinyurl.com/InsulinPenHPUSM', '_blank')">
+              <span class="ext-arrow">↗</span>
+              <div class="dash-icon" style="color: #ec4899; background: #fdf2f8;">💉</div>
+              <div class="dash-title">Sistem Pembekalan Pen Insulin HPUSM</div>
+              <div class="dash-desc">Portal rekod pembekalan pen insulin pesakit.</div>
+            </div>
+            <div class="dash-card" onclick="window.open('https://tinyurl.com/sppp9', '_blank')">
+              <span class="ext-arrow">↗</span>
+              <div class="dash-icon" style="color: #2563eb; background: #dbeafe;">📢</div>
+              <div class="dash-title">SPPP9</div>
+              <div class="dash-desc">Sistem Panggilan Pintar Pesakit UFPL.</div>
+            </div>
+            <div class="dash-card" onclick="window.open('https://script.google.com/a/macros/usm.edu.my/s/AKfycbxULzpmYJueRd2oOgBBriuxg5_b_QRgRUVGIVjYbJXuTrBajbJQiICCmwiEx0hTrtkO/exec', '_blank')">
+              <span class="ext-arrow">↗</span>
+              <div class="dash-icon" style="color: #059669; background: #d1fae5;">☢️</div>
+              <div class="dash-title">NUCLEUS OS</div>
+              <div class="dash-desc">Sistem Operasi Bersepadu Radiofarmasi HPUSM.</div>
+            </div>
+            <div class="dash-card card-maintenance" onclick="notisPenyelenggaraan('LP Pulse — Sistem Pengurusan LP UFPL–USF')">
+              <div class="dash-icon" style="color: #b45309; background: #fef3c7;">📊</div>
+              <div class="dash-title">LP Pulse</div>
+              <div class="dash-desc">Sistem Pengurusan LP UFPL–USF.</div>
+              <span class="card-badge badge-maint">🔧 Dalam Penyelenggaraan</span>
+            </div>
+            <div class="dash-card card-maintenance" onclick="notisPenyelenggaraan('i-VAS Pro — Integrated Value Added Service UFPL')">
+              <div class="dash-icon" style="color: #b45309; background: #fef3c7;">📦</div>
+              <div class="dash-title">i-VAS Pro</div>
+              <div class="dash-desc">Integrated Value Added Service UFPL.</div>
+              <span class="card-badge badge-maint">🔧 Dalam Penyelenggaraan</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KUMPULAN 4: PORTAL USM & RUJUKAN LUARAN -->
+        <div class="modul-group" data-group="luaran">
+          <div class="modul-group-title">
+            <span>🌐 4. Portal USM &amp; Rujukan Luaran</span>
+            <span class="modul-count">4 modul</span>
+          </div>
+          <div class="dashboard-grid">
+            <div class="dash-card" onclick="window.open('https://spifu.kk.usm.my', '_blank')">
+              <span class="ext-arrow">↗</span>
+              <div class="dash-icon" style="color: #10b981; background: #d1fae5;">🏥</div>
+              <div class="dash-title">SPIFU</div>
+              <div class="dash-desc">Sistem Pengurusan Informasi Farmasi USM.</div>
+              <span class="card-badge badge-lan">🔒 USM LAN / WiFi Secure</span>
+            </div>
+            <div class="dash-card" onclick="window.open('http://ds.kk.usm.my/sessions/new', '_blank')">
+              <span class="ext-arrow">↗</span>
+              <div class="dash-icon" style="color: #0ea5e9; background: #e0f2fe;">🌐</div>
+              <div class="dash-title">Discharge Summary</div>
+              <div class="dash-desc">Portal ringkasan discaj pesakit hospital.</div>
+              <span class="card-badge badge-lan">🔒 USM LAN / WiFi Secure</span>
+            </div>
+            <div class="dash-card" onclick="window.open('https://tinyurl.com/LP-powerApps', '_blank')">
+              <span class="ext-arrow">↗</span>
+              <div class="dash-icon" style="color: #d946ef; background: #fae8ff;">📱</div>
+              <div class="dash-title">LP e-Vote System</div>
+              <div class="dash-desc">Akses memerlukan Authentication ID.</div>
+            </div>
+            <div class="dash-card" onclick="window.open('https://www.uptodate.com/contents/search', '_blank')">
+              <span class="ext-arrow">↗</span>
+              <div class="dash-icon" style="color: #f59e0b; background: #fef3c7;">📘</div>
+              <div class="dash-title">UpToDate Clinical</div>
+              <div class="dash-desc">Portal rujukan klinikal antarabangsa.</div>
+            </div>
+          </div>
+        </div>
         <!-- Admin Footer -->
         <div style="text-align:center; margin-top: 50px; padding-top:20px; border-top: 1px dashed #e2e8f0;">
             <span class="admin-trigger" onclick="paparLoginAdmin()">⚙️ Panel Admin</span>
@@ -4688,6 +4818,24 @@ var arahanLengkap = arrayArahan.join(" ");
             });
           })
           .dapatkanVersiSistem();
+      }
+      function tapisKumpulanModul(kategori, btnEl) {
+        document.querySelectorAll('#modul-filter-bar .filter-pill').forEach(function(b) {
+          b.classList.remove('active');
+        });
+        if (btnEl) btnEl.classList.add('active');
+
+        document.querySelectorAll('.modul-group').forEach(function(grp) {
+          if (kategori === 'semua' || grp.getAttribute('data-group') === kategori) {
+            grp.style.display = 'block';
+          } else {
+            grp.style.display = 'none';
+          }
+        });
+      }
+
+      function notisPenyelenggaraan(namaSistem) {
+        alert("🔧 MAKLUMAN PENYELENGGARAAN\n\n" + namaSistem + " sedang dalam proses penyelenggaraan dan akan dibuka semula tidak lama lagi.");
       }
     </script>
   </body>
